@@ -522,103 +522,30 @@ export default {
         }), { headers: corsHeaders });
       }
 
-      // 1. Leaderboard Ranking API (Email is completely omitted for privacy)
+      // 1. Leaderboard Ranking API (Temporarily disabled to save D1 database usage)
       if (url.pathname === '/api/leaderboard' && request.method === 'GET') {
-        let results = [];
-        if (db) {
-          try {
-            await ensureD1Tables();
-            const res = await db.prepare('SELECT id, name, picture, plan, total_generates, xp, level FROM members ORDER BY xp DESC LIMIT 50').all();
-            if (res && res.results && res.results.length > 0) {
-              results = res.results;
-            }
-          } catch (e) {
-            console.error('D1 leaderboard error:', e);
-          }
-        }
-
-        if (results.length === 0 && globalThis.__kd_members.length > 0) {
-          results = globalThis.__kd_members
-            .slice()
-            .sort((a, b) => (b.xp || 0) - (a.xp || 0))
-            .slice(0, 50)
-            .map(m => ({
-              id: m.id,
-              name: m.name,
-              picture: m.picture,
-              plan: m.plan,
-              total_generates: m.total_generates || m.totalGenerates || 0,
-              xp: m.xp || 0,
-              level: m.level
-            }));
-        }
-
-        return new Response(JSON.stringify({ status: 'success', data: results }), { headers: corsHeaders });
+        return new Response(JSON.stringify({
+          status: 'disabled',
+          data: [],
+          message: 'Leaderboard dinonaktifkan sementara untuk efisiensi database.'
+        }), { headers: corsHeaders });
       }
 
-      // 2. 24-Hour Peak Activity Analytics API
+      // 2. 24-Hour Peak Activity Analytics API (Temporarily disabled to save D1 database usage)
       if (url.pathname === '/api/analytics/hours' && request.method === 'GET') {
-        if (!db) {
-          return new Response(JSON.stringify({ status: 'local_fallback', message: 'D1 database not bound yet' }), { headers: corsHeaders });
-        }
-        try {
-          await ensureD1Tables();
-          const { results } = await db.prepare('SELECT hour_wib AS hour, COUNT(*) AS count FROM activity_logs GROUP BY hour_wib ORDER BY hour_wib ASC').all();
-          return new Response(JSON.stringify({ status: 'success', data: results }), { headers: corsHeaders });
-        } catch (e) {
-          return new Response(JSON.stringify({ status: 'error', error: e.message }), { status: 500, headers: corsHeaders });
-        }
+        return new Response(JSON.stringify({
+          status: 'disabled',
+          data: [],
+          message: 'Analitik aktivitas dinonaktifkan sementara untuk efisiensi database.'
+        }), { headers: corsHeaders });
       }
 
-      // 3. Track Member Activity & Award XP API
+      // 3. Track Member Activity & Award XP API (Temporarily disabled to save D1 database usage)
       if (url.pathname === '/api/activity/track' && request.method === 'POST') {
-        try {
-          const body = await request.json();
-          if (body.email) {
-            const now = new Date();
-            const hourWib = (now.getUTCHours() + 7) % 24;
-            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            const dayWib = days[now.getUTCDay()];
-            const actId = 'act_' + Date.now();
-
-            if (db) {
-              await ensureD1Tables();
-              await db.prepare('INSERT INTO activity_logs (id, email, name, tool, detail, timestamp, hour_wib, day_wib, xp_earned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-                .bind(actId, body.email, body.name || 'Member', body.tool, body.detail || '', now.toISOString(), hourWib, dayWib, body.xp || 10)
-                .run();
-
-              const resUpdate = await db.prepare('UPDATE members SET total_generates = total_generates + 1, xp = xp + ?, last_active = ? WHERE email = ?')
-                .bind(body.xp || 10, now.toISOString(), body.email)
-                .run();
-
-              if (!resUpdate.meta?.changes || resUpdate.meta.changes === 0) {
-                await db.prepare(`
-                  INSERT INTO members (id, name, email, picture, plan, total_generates, xp, level, created_at, last_active)
-                  VALUES (?, ?, ?, ?, 'Free Trial', 1, ?, 'Novice Creator', ?, ?)
-                  ON CONFLICT(email) DO UPDATE SET total_generates = total_generates + 1, xp = xp + excluded.xp, last_active = excluded.last_active
-                `).bind(
-                  'usr_' + Date.now(),
-                  body.name || 'Member',
-                  body.email,
-                  body.picture || 'assets/icons/favicon.png',
-                  body.xp || 10,
-                  now.toISOString(),
-                  now.toISOString()
-                ).run();
-              }
-            }
-
-            const mem = globalThis.__kd_members.find(m => m.email.toLowerCase() === body.email.toLowerCase());
-            if (mem) {
-              mem.total_generates = (mem.total_generates || 0) + 1;
-              mem.xp = (mem.xp || 0) + (body.xp || 10);
-              mem.last_active = now.toISOString();
-            }
-          }
-          return new Response(JSON.stringify({ status: 'success' }), { headers: corsHeaders });
-        } catch (e) {
-          return new Response(JSON.stringify({ status: 'error', error: e.message }), { status: 500, headers: corsHeaders });
-        }
+        return new Response(JSON.stringify({
+          status: 'disabled',
+          message: 'Pencatatan aktivitas ke database dinonaktifkan sementara.'
+        }), { headers: corsHeaders });
       }
 
       // 4. Sync Member Google Sign-In API

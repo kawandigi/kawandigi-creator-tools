@@ -269,6 +269,11 @@ function switchTab(tabId) {
     };
 
     // Feature Flag protection
+    if (tabId === 'leaderboard') {
+        showToast('Fitur Peringkat & Leaderboard sedang dinonaktifkan sementara.', 'info');
+        switchTab('catalog');
+        return;
+    }
     if (tabId === 'ugc' && !isToolEnabled('ugc')) {
         showToast('Tool AI UGC Affiliate sedang dalam pemeliharaan/dinonaktifkan oleh Admin.', 'warning');
         return;
@@ -4039,9 +4044,8 @@ function renderTutorials() {
 // LEADERBOARD & GAMIFICATION RENDERING
 // =========================================================================
 function renderLeaderboard(skipSync = false) {
-    if (!skipSync) {
-        syncMembersFromServer().then(() => renderLeaderboard(true));
-    }
+    // Leaderboard dinonaktifkan sementara untuk efisiensi database
+    return;
     const podiumGrid = document.getElementById('podium-top3-grid');
     const tableBody = document.getElementById('leaderboard-table-body');
     const myRankPos = document.getElementById('my-rank-position');
@@ -4245,11 +4249,7 @@ export function recordGenerationActivity(tool, detail, xpBonus = 10) {
     }
 
     const currentUser = getCurrentUser();
-    if (currentUser) {
-        // Note: trackActivity already incremented currentUser's xp and totalGenerates,
-        // and saved to localStorage + member records.
-        syncSessionToD1(currentUser);
-    } else {
+    if (!currentUser) {
         const guestGens = (parseInt(localStorage.getItem('kawandigi_guest_generates') || '0', 10) || 0) + 1;
         localStorage.setItem('kawandigi_guest_generates', guestGens);
     }
@@ -5846,7 +5846,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchFeatureFlagsFromServer().then(applyFeatureFlagVisibility);
     fetchDigitalProductsFromServer().then(renderProductsCatalog);
     fetchTutorialVideosFromServer().then(renderTutorials);
-    syncMembersFromServer();
+    // syncMembersFromServer() dinonaktifkan sementara untuk menghemat pembacaan database D1
 
     // Startup completed cleanly without intrusive toasts
 });

@@ -229,7 +229,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Identity Services (GIS) for Google OAuth Sign-in -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <link rel="stylesheet" href="style.css?v=75">
+    <link rel="stylesheet" href="style.css?v=76">
 </head>
 <body class="bg-[#FFFFFF] dark:bg-[#0F0F23] text-[#1E1B4B] dark:text-[#F3F4F6] min-h-screen flex flex-col lg:flex-row font-sans antialiased selection:bg-[#5551FA] selection:text-white">
 
@@ -300,7 +300,7 @@
                 </div>
                 <span class="badge-new-orange px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FF7A00] to-[#F59E0B] text-white text-[10px] font-black shadow-sm">NEW</span>
             </button>
-            <button type="button" id="sidebar-tab-leaderboard" onclick="window.kdSwitchTab('leaderboard'); window.kdCloseDrawer();" class="drawer-menu-item nav-sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">
+            <button type="button" id="sidebar-tab-leaderboard" onclick="window.kdSwitchTab('leaderboard'); window.kdCloseDrawer();" class="hidden drawer-menu-item nav-sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">
                 <i data-lucide="trophy" class="w-4 h-4 text-brand-500 dark:text-brand-300"></i>
                 <span>Peringkat & Gamifikasi</span>
             </button>
@@ -497,7 +497,7 @@
                 </div>
 
                 <!-- Squircle App Buttons Grid (No outer box, Apple-style squircle) -->
-                <div class="grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4 py-2">
+                <div class="grid grid-cols-4 sm:grid-cols-6 gap-3 sm:gap-4 py-2">
                     <!-- 1. UGC Affiliate (Brand) -->
                     <button type="button" id="home-btn-ugc" onclick="window.kdSwitchTab('ugc')" class="app-squircle-btn flex flex-col items-center gap-1.5 group p-1 transition">
                         <div class="squircle-icon w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] bg-gradient-to-tr from-[#5551FA] to-[#3B38D4] text-white flex items-center justify-center shadow-md shadow-[#5551FA]/30 group-hover:scale-105 active:scale-95 transition-all duration-200">
@@ -533,7 +533,7 @@
                     </button>
 
                     <!-- 5. Peringkat (Brand) -->
-                    <button type="button" onclick="window.kdSwitchTab('leaderboard')" class="app-squircle-btn flex flex-col items-center gap-1.5 group p-1 transition">
+                    <button type="button" id="home-btn-leaderboard" onclick="window.kdSwitchTab('leaderboard')" class="hidden app-squircle-btn flex flex-col items-center gap-1.5 group p-1 transition">
                         <div class="squircle-icon w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] bg-gradient-to-tr from-[#6366F1] to-[#3B38D4] text-white flex items-center justify-center shadow-md shadow-[#5551FA]/30 group-hover:scale-105 active:scale-95 transition-all duration-200">
                             <i data-lucide="trophy" class="w-6 h-6"></i>
                         </div>
@@ -2872,10 +2872,10 @@
             <span class="text-[10px] mt-0.5">Beranda</span>
         </button>
 
-        <!-- 2. Peringkat -->
-        <button type="button" id="m-nav-leaderboard" onclick="window.kdSwitchTab('leaderboard')" class="mobile-nav-btn flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-white font-medium transition">
-            <i data-lucide="trophy" class="w-5 h-5"></i>
-            <span class="text-[10px] mt-0.5">Peringkat</span>
+        <!-- 2. AI Drama (menggantikan Peringkat sementara) -->
+        <button type="button" id="m-nav-drama" onclick="window.kdSwitchTab('drama')" class="mobile-nav-btn flex flex-col items-center justify-center w-14 py-1 text-slate-400 hover:text-white font-medium transition">
+            <i data-lucide="clapperboard" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-0.5">AI Drama</span>
         </button>
 
         <!-- 3. Center Elevated Glowing Floating Action Button (FAB) -->
@@ -3524,7 +3524,7 @@
         });
         setTimeout(dismissKdSplash, 2200); // Fail-safe
     </script>
-    <script type="module" src="app.js?v=75"></script>
+    <script type="module" src="app.js?v=76"></script>
     <script>
         lucide.createIcons();
         if ('serviceWorker' in navigator) {
