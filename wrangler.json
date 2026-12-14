@@ -20,11 +20,7 @@
   },
   "routes": [
     {
-      "pattern": "kawandigi.site",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.kawandigi.site",
+      "pattern": "tools.kawandigi.site",
       "custom_domain": true
     }
   ]

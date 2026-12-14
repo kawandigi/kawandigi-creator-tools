@@ -1,10 +1,10 @@
 // Service Worker for kawandigi CREATOR TOOLS
-const CACHE_NAME = 'kawandigi-cache-v76';
+const CACHE_NAME = 'kawandigi-cache-v77';
 const ASSETS = [
     './',
     './index.html',
-    './style.css?v=76',
-    './app.js?v=76',
+    './style.css?v=77',
+    './app.js?v=77',
     './style.css',
     './app.js',
     './manifest.json',
